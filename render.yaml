@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: porulon-contact-backend
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install && npm run build
+    startCommand: cd backend && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: FRONTEND_URL
+        value: https://porulon.com # Update with your frontend URL
+      - key: SMTP_EMAIL
+        generateValue: false # Set via Render dashboard
+      - key: SMTP_PASSWORD
+        generateValue: false # Set via Render dashboard
+      - key: RECIPIENT_EMAIL
+        value: porulontechnologies@gmail.com
