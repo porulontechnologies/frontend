@@ -98,7 +98,7 @@ Replace with your actual backend URL from Step 1.3.
 4. Configure:
    - **Name**: `porulon-frontend`
    - **Runtime**: `Node`
-   - **Build Command**: `npm run build`
+   - **Build Command**: `npm install && npm run build`
    - **Start Command**: `npm start`
    - **Plan**: Free (or Paid for production)
 
