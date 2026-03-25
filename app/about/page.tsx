@@ -62,12 +62,12 @@ const milestones = [
 ]
 
 const stats = [
-  { value: "150+", label: "Projects Delivered" },
-  { value: "50+", label: "Enterprise Clients" },
-  { value: "12+", label: "Industries Served" },
+  { value: "15+", label: "Projects Delivered" },
+  { value: "10+", label: "Enterprise Clients" },
+  { value: "3+", label: "Industries Served" },
   { value: "500+", label: "Students Trained" },
   { value: "99.9%", label: "System Uptime" },
-  { value: "40+", label: "AI/ML Engineers" },
+  { value: "10+", label: "AI/ML Engineers" },
 ]
 
 export default function AboutPage() {
@@ -112,7 +112,7 @@ export default function AboutPage() {
                   We specialize in developing, designing, and implementing AI, ML, and automation-based software solutions and cloud-based systems. Our work spans consultancy, research and development, licensing, and maintenance of cutting-edge technologies. We are equally passionate about training young minds for the technologies of tomorrow through our dedicated Academy programs.
                 </p>
                 <p className="mt-4 text-base leading-relaxed text-muted-foreground text-pretty">
-                  Today, with over 150 projects delivered, 50+ enterprise clients, and 500+ students trained, we continue to push the boundaries of what intelligent technology can achieve.
+                  Today, with over 15 projects delivered, 10+ enterprise clients, and 500+ students trained, we continue to push the boundaries of what intelligent technology can achieve.
                 </p>
               </div>
             </div>
@@ -161,7 +161,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Timeline */}
+         {/* Timeline 
         <section className="py-24 lg:py-32 bg-secondary/30">
           <div className="mx-auto max-w-7xl px-6">
             <div className="text-center max-w-2xl mx-auto">
@@ -187,7 +187,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Leadership */}
+        {/* Leadership 
         <section className="py-24 lg:py-32">
           <div className="mx-auto max-w-7xl px-6">
             <div className="text-center max-w-2xl mx-auto">
@@ -226,7 +226,7 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
-
+ */}
         <CtaBanner
           title="Want to join our team?"
           description="We are always looking for talented engineers, researchers, and thinkers who are passionate about building the future of AI."

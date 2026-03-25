@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(npx next:*)",
+      "Bash(ls \"E:\\\\Porulon-technologies\\\\public\\\\images\\\\logo.\"*)",
+      "Bash(ls \"E:\\\\Porulon-technologies\\\\app\\\\favicon\"*)",
+      "Bash(ls \"E:\\\\Porulon-technologies\\\\app\\\\icon\"*)",
+      "Bash(ls \"E:\\\\Porulon-technologies\\\\public\\\\favicon\"*)"
+    ]
+  }
+}

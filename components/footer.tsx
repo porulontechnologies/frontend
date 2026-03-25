@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Brain } from "lucide-react"
+import Image from "next/image"
 
 const footerLinks = {
   services: [
@@ -13,16 +13,16 @@ const footerLinks = {
     { label: "About Us", href: "/about" },
     { label: "Industries", href: "/industries" },
     { label: "Academy", href: "/academy" },
-    { label: "Testimonials", href: "/testimonials" },
+    // { label: "Testimonials", href: "/testimonials" },
     { label: "Contact", href: "/contact" },
   ],
-  resources: [
-    { label: "Documentation", href: "#" },
-    { label: "Case Studies", href: "#" },
-    { label: "Blog", href: "#" },
-    { label: "API Reference", href: "#" },
-    { label: "Support", href: "/contact" },
-  ],
+  // resources: [
+  //   { label: "Documentation", href: "#" },
+  //   { label: "Case Studies", href: "#" },
+  //   { label: "Blog", href: "#" },
+  //   { label: "API Reference", href: "#" },
+  //   { label: "Support", href: "/contact" },
+  // ],
 }
 
 export function Footer() {
@@ -33,12 +33,10 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link href="/" className="flex items-center gap-2.5" aria-label="Porulon Technologies home">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                <Brain className="h-5 w-5 text-primary" />
+              <div className="flex items-center justify-center overflow-hidden">
+                <Image src="/images/logo.jpeg" alt="Porulon Technologies Logo" width={75} height={75} className="object-cover" style={{ width: '75px', height: 'auto' }} />
               </div>
-              <span className="text-lg font-semibold tracking-tight text-foreground">
-                Porulon
-              </span>
+              
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Developing AI, ML, and automation-based software solutions that optimize
@@ -80,11 +78,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Resources */}
+          {/* Resources - currently disabled
           <div>
             <h3 className="text-sm font-semibold text-foreground">Resources</h3>
             <ul className="mt-4 flex flex-col gap-2.5">
-              {footerLinks.resources.map((link) => (
+              {footerLinks.resources?.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -96,6 +94,7 @@ export function Footer() {
               ))}
             </ul>
           </div>
+          */}
         </div>
 
         {/* Bottom bar */}
@@ -104,13 +103,13 @@ export function Footer() {
             {`\u00A9 ${new Date().getFullYear()} Porulon Technologies Pvt. Ltd. All rights reserved.`}
           </p>
           <div className="flex gap-6">
-            <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link href="/privacy-policy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Privacy Policy
             </Link>
-            <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link href="/terms-of-service" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Terms of Service
             </Link>
-            <Link href="#" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            <Link href="/cookie-policy" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
               Cookie Policy
             </Link>
           </div>

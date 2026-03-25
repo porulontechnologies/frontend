@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Brain } from "lucide-react"
+import { Menu, X } from "lucide-react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -12,7 +13,7 @@ const navLinks = [
   { label: "About", href: "/about" },
   { label: "Industries", href: "/industries" },
   { label: "Academy", href: "/academy" },
-  { label: "Testimonials", href: "/testimonials" },
+  /* { label: "Testimonials", href: "/testimonials" }, */
   { label: "Contact", href: "/contact" },
 ]
 
@@ -42,12 +43,10 @@ export function Navigation() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Porulon Technologies home">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-            <Brain className="h-5 w-5 text-primary" />
+          <div className="flex items-center justify-center overflow-hidden">
+            <Image src="/images/logo.jpeg" alt="Porulon Technologies Logo" width={100} height={125} className="object-cover" style={{ width: '100px', height: 'auto' }} />
           </div>
-          <span className="text-lg font-semibold tracking-tight text-foreground">
-            Porulon
-          </span>
+         
         </Link>
 
         {/* Desktop nav */}

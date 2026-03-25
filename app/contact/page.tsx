@@ -142,16 +142,19 @@ export default function ContactPage() {
                   </div>
                 ))}
 
-                {/* Map placeholder */}
+                {/* Office Location Map */}
                 <Card className="border-border bg-card mt-4 overflow-hidden">
                   <CardContent className="p-0">
-                    <div className="aspect-[16/9] bg-secondary/50 flex items-center justify-center">
-                      <div className="text-center p-6">
-                        <MapPin className="h-8 w-8 text-primary mx-auto mb-2" />
-                        <p className="text-sm font-medium text-foreground">Hyderabad, India</p>
-                        <p className="text-xs text-muted-foreground mt-1">Tech Park, Madhapur, Hyderabad - 500081</p>
-                      </div>
-                    </div>
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.0397397115257!2d76.99902397479613!3d11.110416252944882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f7541fa58c0d%3A0x3ee79f1864250ea9!2sKumaran%20Nagar%20Keeranatham!5e0!3m2!1sen!2sin!4v1774456441458!5m2!1sen!2sin"
+                      width="100%"
+                      height="300"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Porulon Technologies Office Location - 7/42, Kumaran Nagar, Keeranatham, Coimbatore"
+                    />
                   </CardContent>
                 </Card>
               </div>

@@ -20,8 +20,8 @@ const jsonLd = {
       description:
         "Porulon Technologies develops cutting-edge AI, Machine Learning, and automation-based software solutions, cloud platforms, and consultancy services to optimize business processes and train the next generation of tech leaders.",
       foundingDate: "2020",
-      address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
-      contactPoint: { "@type": "ContactPoint", telephone: "+91-800-123-4567", contactType: "sales", email: "contact@porulon.com" },
+      address: { "@type": "PostalAddress", streetAddress: "7/42, Kumaran Nagar, Keeranatham", addressLocality: "Coimbatore", postalCode: "641035", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+      contactPoint: { "@type": "ContactPoint", telephone: "+91-904-709-9277", contactType: "sales", email: "info@porulontech.com" },
       knowsAbout: ["Artificial Intelligence", "Machine Learning", "Process Automation", "Cloud Computing", "Data Science", "AI Training and Education"],
     },
     {
@@ -92,7 +92,7 @@ const whyChoose = [
   { icon: Zap, title: "Rapid Deployment", description: "From proof-of-concept to production in weeks, not months." },
   { icon: Lock, title: "Enterprise Security", description: "SOC 2 compliant infrastructure and end-to-end encryption." },
   { icon: RefreshCcw, title: "Continuous Improvement", description: "ML models that learn and improve over time." },
-  { icon: CheckCircle2, title: "Proven Track Record", description: "150+ successful deployments across 12 industries." },
+  { icon: CheckCircle2, title: "Proven Track Record", description: "15+ successful deployments across 3 industries." },
   { icon: Headphones, title: "Dedicated Support", description: "24/7 technical support and proactive monitoring." },
   { icon: BarChart3, title: "Scalable Architecture", description: "Cloud-native solutions that scale seamlessly." },
 ]
@@ -150,10 +150,10 @@ export default function HomePage() {
               </div>
               <div className="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-4 animate-fade-in-up" style={{ animationDelay: "0.45s" }}>
                 {[
-                  { value: "150+", label: "Projects Delivered" },
-                  { value: "50+", label: "Enterprise Clients" },
+                  { value: "15+", label: "Projects Delivered" },
+                  { value: "10+", label: "Enterprise Clients" },
                   { value: "99.9%", label: "System Uptime" },
-                  { value: "12+", label: "Industries Served" },
+                  { value: "3+", label: "Industries Served" },
                 ].map((stat) => (
                   <div key={stat.label} className="flex flex-col">
                     <span className="text-2xl font-bold text-primary lg:text-3xl">{stat.value}</span>

@@ -90,7 +90,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Email</p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">contact@porulon.com</p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">info@porulontech.com</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -99,7 +99,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm font-medium text-foreground">Phone</p>
-                  <p className="mt-0.5 text-sm text-muted-foreground">+91 800 123 4567</p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">+91 904 709 9277</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -110,7 +110,8 @@ export function ContactSection() {
                   <p className="text-sm font-medium text-foreground">Office</p>
                   <p className="mt-0.5 text-sm text-muted-foreground">
                     Porulon Technologies Pvt. Ltd.<br />
-                    Tech Park, Hyderabad, India
+                    7/42, Kumaran Nagar, Keeranatham,<br />
+                    Coimbatore - 641035, India
                   </p>
                 </div>
               </div>
