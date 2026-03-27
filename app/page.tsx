@@ -1,6 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Sparkles, Brain, Cog, Cloud, LineChart, FlaskConical, GraduationCap, Star, CheckCircle2, Zap, Lock, RefreshCcw, Headphones, BarChart3, Building2, HeartPulse, Banknote, Factory, ShoppingCart } from "lucide-react"
+import { ArrowRight, Sparkles, Brain, Cog, Cloud, LineChart, FlaskConical, GraduationCap, Star, CheckCircle2, Zap, Lock, RefreshCcw, Headphones, BarChart3, Building2, HeartPulse, Banknote, Factory, ShoppingCart, Smartphone, Shield } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { CtaBanner } from "@/components/cta-banner"
@@ -22,7 +22,7 @@ const jsonLd = {
       foundingDate: "2020",
       address: { "@type": "PostalAddress", streetAddress: "7/42, Kumaran Nagar, Keeranatham", addressLocality: "Coimbatore", postalCode: "641035", addressRegion: "Tamil Nadu", addressCountry: "IN" },
       contactPoint: { "@type": "ContactPoint", telephone: "+91-904-709-9277", contactType: "sales", email: "info@porulontech.com" },
-      knowsAbout: ["Artificial Intelligence", "Machine Learning", "Process Automation", "Cloud Computing", "Data Science", "AI Training and Education"],
+      knowsAbout: ["Artificial Intelligence", "Machine Learning", "Process Automation", "Cloud Computing", "Data Science", "AI Training and Education", "IoT Solutions", "Cybersecurity", "Web Development", "Mobile App Development"],
     },
     {
       "@type": "WebSite",
@@ -54,12 +54,45 @@ const jsonLd = {
       "@type": "ItemList",
       name: "Services",
       itemListElement: [
-        { "@type": "Service", position: 1, name: "AI-Powered Software Solutions", provider: { "@id": "https://porulon.com/#organization" } },
-        { "@type": "Service", position: 2, name: "Machine Learning Platforms", provider: { "@id": "https://porulon.com/#organization" } },
-        { "@type": "Service", position: 3, name: "Process Automation", provider: { "@id": "https://porulon.com/#organization" } },
-        { "@type": "Service", position: 4, name: "Cloud-Based Systems", provider: { "@id": "https://porulon.com/#organization" } },
-        { "@type": "Service", position: 5, name: "R&D and Consultancy", provider: { "@id": "https://porulon.com/#organization" } },
-        { "@type": "Service", position: 6, name: "Technology Training", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 1, name: "AI-Powered Software Solutions", description: "Custom AI applications including predictive analytics, NLP, computer vision, and intelligent document processing for enterprise businesses.", url: "https://porulon.com/services#ai-solutions", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 2, name: "Machine Learning Platforms", description: "End-to-end ML pipelines for data ingestion, model training, deployment, and continuous monitoring.", url: "https://porulon.com/services#ml-platforms", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 3, name: "IoT Automation & Smart Solutions", description: "Industrial IoT solutions with edge computing, predictive maintenance, real-time monitoring, and intelligent device automation.", url: "https://porulon.com/services/iot-automation", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 4, name: "Full-Stack Web & Mobile App Development", description: "Scalable web applications and native/cross-platform mobile apps using React, Next.js, React Native, Flutter, and more.", url: "https://porulon.com/services/full-stack-development", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 5, name: "Cybersecurity Solutions", description: "Penetration testing, vulnerability assessments, compliance management (GDPR, HIPAA, PCI-DSS), threat detection, and incident response.", url: "https://porulon.com/services/cybersecurity", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 6, name: "Process Automation", description: "RPA and AI-driven workflow automation to reduce manual effort, minimize errors, and improve efficiency.", url: "https://porulon.com/services#automation", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 7, name: "Cloud-Based Systems", description: "Scalable cloud-native architectures on AWS, Azure, and GCP for high-performance AI/ML workloads.", url: "https://porulon.com/services#cloud-systems", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 8, name: "R&D and Consultancy", description: "AI strategy consulting, feasibility studies, technology roadmaps, and proof-of-concept development.", url: "https://porulon.com/services#consultancy", provider: { "@id": "https://porulon.com/#organization" } },
+        { "@type": "Service", position: 9, name: "Technology Training & Courses", description: "Professional training programs in AI, machine learning, cybersecurity, IoT, and full-stack development for students and corporate teams.", url: "https://porulon.com/academy", provider: { "@id": "https://porulon.com/#organization" } },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What AI solutions does Porulon Technologies offer?",
+          acceptedAnswer: { "@type": "Answer", text: "Porulon Technologies offers custom AI-powered software solutions including predictive analytics, natural language processing (NLP), computer vision, intelligent document processing, recommendation engines, and anomaly detection systems for enterprise businesses." },
+        },
+        {
+          "@type": "Question",
+          name: "Does Porulon offer IoT automation services?",
+          acceptedAnswer: { "@type": "Answer", text: "Yes, we provide end-to-end IoT automation solutions including edge computing, connected device management, predictive maintenance, real-time analytics dashboards, and intelligent workflow automation for smart manufacturing, supply chain, and connected healthcare." },
+        },
+        {
+          "@type": "Question",
+          name: "Can Porulon build web and mobile applications?",
+          acceptedAnswer: { "@type": "Answer", text: "Absolutely. We offer full-stack web development using React, Next.js, Vue.js, and Angular, as well as native iOS/Android and cross-platform mobile app development using React Native and Flutter. We build e-commerce platforms, SaaS applications, and enterprise solutions." },
+        },
+        {
+          "@type": "Question",
+          name: "What cybersecurity services does Porulon provide?",
+          acceptedAnswer: { "@type": "Answer", text: "Our cybersecurity services include penetration testing, vulnerability assessments, security compliance consulting (GDPR, HIPAA, PCI-DSS, SOC 2, ISO 27001), 24/7 threat detection and monitoring, incident response, security architecture design, and employee security awareness training." },
+        },
+        {
+          "@type": "Question",
+          name: "Does Porulon offer technology training courses?",
+          acceptedAnswer: { "@type": "Answer", text: "Yes, Porulon Academy offers hands-on training programs in AI & Machine Learning (12 weeks), Full-Stack AI Development (16 weeks), Research & Innovation Lab placements, and Enterprise AI Workshops. We also provide training in cybersecurity, IoT, and full-stack web development." },
+        },
       ],
     },
   ],
@@ -68,10 +101,10 @@ const jsonLd = {
 const services = [
   { icon: Brain, title: "AI-Powered Software Solutions", description: "Custom AI applications from intelligent document processing to predictive analytics.", href: "/services#ai-solutions", image: "/images/service-ai-solutions.jpg", imageAlt: "AI neural network visualization" },
   { icon: LineChart, title: "Machine Learning Platforms", description: "End-to-end ML pipelines for data-driven decision-making and continuous improvement.", href: "/services#ml-platforms", image: "/images/service-ml.jpg", imageAlt: "ML analytics dashboard" },
-  { icon: Cog, title: "Process Automation", description: "Intelligent automation that streamlines workflows and eliminates bottlenecks.", href: "/services#automation", image: "/images/service-automation.jpg", imageAlt: "Automation visualization" },
+  { icon: Cog, title: "IoT Automation & Smart Solutions", description: "Connected devices and intelligent automation for manufacturing and enterprise systems.", href: "/services#iot-automation", image: "/images/service-iot.jpg", imageAlt: "IoT smart devices visualization" },
+  { icon: Smartphone, title: "Full-Stack Web & Mobile Apps", description: "Scalable, secure web applications and native/cross-platform mobile apps tailored to your needs.", href: "/services#full-stack-development", image: "/images/service-web-mobile.jpg", imageAlt: "Web and mobile app development" },
+  { icon: Shield, title: "Cybersecurity Solutions", description: "End-to-end security strategies, compliance, vulnerability assessments, and threat mitigation.", href: "/services#cybersecurity", image: "/images/service-cybersecurity.jpg", imageAlt: "Cybersecurity protection" },
   { icon: Cloud, title: "Cloud-Based Systems", description: "Scalable, secure cloud architectures for high-performance AI/ML workloads.", href: "/services#cloud-systems", image: "/images/service-cloud.jpg", imageAlt: "Cloud infrastructure" },
-  { icon: FlaskConical, title: "R&D and Consultancy", description: "Strategic consulting and research to identify AI opportunities and build roadmaps.", href: "/services#consultancy", image: "/images/service-consulting.jpg", imageAlt: "Consulting discussion" },
-  { icon: GraduationCap, title: "Technology Training", description: "Comprehensive training programs to upskill teams and inspire the next generation.", href: "/services#training", image: "/images/training-academy.jpg", imageAlt: "Training classroom" },
 ]
 
 const industries = [
@@ -133,9 +166,7 @@ export default function HomePage() {
                 <span className="text-primary">Smarter Tomorrow</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl animate-fade-in-up text-pretty" style={{ animationDelay: "0.15s" }}>
-                We design, develop, and deploy AI, Machine Learning, and automation-powered
-                platforms that optimize business processes, enhance operational efficiency, and
-                empower decision-making across every industry.
+                We design, develop, and deploy AI-powered solutions, IoT automation systems, full-stack web and mobile applications, advanced cybersecurity frameworks, and intelligent automation platforms that optimize business processes and empower decision-making across every industry.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-4 animate-fade-in-up" style={{ animationDelay: "0.3s" }}>
                 <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 gap-2">

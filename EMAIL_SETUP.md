@@ -1,46 +1,47 @@
 # Contact Form Email Setup Guide
 
-This guide explains how to configure the contact form to send emails to porulontechnologies@gmail.com.
+This guide explains how to configure the contact form to send emails using **Resend** to info@porulontech.com.
 
 ## What's Been Set Up
 
-- **API Route**: `app/api/contact/route.ts` - Handles form submissions and sends emails
-- **Email Service**: Nodemailer with Gmail SMTP
-- **Forms Updated**: Both contact page and contact section now send to the API
-- **Email Templates**: Includes messages to both company and users with professional HTML templates
+- **Frontend API Route**: `app/api/contact/route.ts` - Handles form submissions using Resend
+- **Backend Route**: `backend/src/routes/contact.ts` - Alternative backend endpoint (also uses Resend)
+- **Email Service**: Resend (modern, reliable email service)
+- **Email Templates**: Professional HTML templates for both company and user confirmation emails
 
 ## Configuration Steps
 
-### 1. Generate Gmail App Password
+### 1. Create Resend Account and Get API Key
 
-Since Gmail blocks direct password access from third-party apps, you need to use an **App Password**:
-
-1. Go to your Google Account: https://myaccount.google.com
-2. Click **Security** in the left sidebar
-3. Enable **2-Step Verification** (if not already enabled)
-4. After enabling 2-Step Verification, go back to Security settings
-5. Scroll to **App passwords** (only visible if 2-Step Verification is enabled)
-6. Select **Mail** and **Windows** from the dropdowns
-7. Click **Generate**
-8. Copy the 16-character password shown
+1. Go to [Resend.com](https://resend.com) and sign up for a free account
+2. Navigate to **API Keys** in the dashboard
+3. Click **Create API Key** or copy your existing API key
+4. Keep this key safe - you'll need it for the next step
 
 ### 2. Update Environment Variables
 
-Edit the `.env.local` file in your project root:
+Create or edit `.env.local` in your project root:
 
 ```env
-SMTP_EMAIL=your_email@gmail.com
-SMTP_PASSWORD=your_app_specific_password
-RECIPIENT_EMAIL=porulontechnologies@gmail.com
+RESEND_API_KEY=your_actual_resend_api_key_here
+RESEND_FROM_EMAIL=onboarding@resend.dev
+RECIPIENT_EMAIL=info@porulontech.com
 ```
 
-Replace:
-- `your_email@gmail.com` - The Gmail account that will send the emails
-- `your_app_specific_password` - The 16-character app password from step 1
+**Important**: 
+- Replace `your_actual_resend_api_key_here` with your actual Resend API key
+- `RESEND_FROM_EMAIL` defaults to `onboarding@resend.dev` (free sandbox domain)
+- To use a custom domain, configure it in Resend dashboard and update this value
 
-### 3. Restart the Development Server
+### 3. Install Resend Package (if not already installed)
 
-After updating `.env.local`, restart your Next.js development server:
+```bash
+npm install resend
+```
+
+### 4. Restart the Development Server
+
+After updating `.env.local`, restart your Next.js server:
 
 ```bash
 npm run dev
@@ -50,13 +51,13 @@ npm run dev
 
 When a visitor submits the contact form:
 
-1. The form data is sent to `/api/contact` via POST request
-2. The API validates the form data
-3. Two emails are sent:
-   - **To Company**: Full details of the inquiry to porulontechnologies@gmail.com
-   - **To Visitor**: Confirmation email acknowledging receipt of their message
-4. A success message is displayed to the user
-5. The form field data is extracted from form inputs: firstName, lastName, email, company (optional), message
+1. Form data is sent to `/api/contact` via POST request
+2. The API validates the form data  
+3. Two emails are sent via Resend:
+   - **To Company**: Full details of the inquiry to info@porulontech.com
+   - **To Visitor**: Confirmation email acknowledging receipt
+4. Success message is displayed to the user
+5. Form is reset
 
 ## Form Fields
 
@@ -69,34 +70,65 @@ The contact form collects:
 
 ## Error Handling
 
-- If email sending fails, users see an error toast notification
-- Network errors are gracefully handled with user-friendly messages
-- The form button shows "Sending..." state during submission
+- If Resend API key is missing or invalid: "Failed to send email" message
+- If validation fails: Specific error message about missing fields
+- If email sending fails: User-friendly error with retry option
+- Both errors are logged to console for debugging
 
 ## Testing
 
 1. Open the contact page (`/contact` route)
 2. Fill in the form with test data
 3. Click "Send Message"
-4. You should see a success toast notification
-5. Check both porulontechnologies@gmail.com and the user's email inbox for received messages
+4. You should see a success notification
+5. Check both info@porulontech.com and the user's email inbox
+
+### Test Email Address
+- During development, you can use the Resend testing addresses
+- In production, emails will be sent to your configured RECIPIENT_EMAIL
 
 ## Troubleshooting
 
 ### "Failed to send email" error
-- Verify SMTP_EMAIL and SMTP_PASSWORD are correctly set in .env.local
-- Check that you generated an App Password (not your regular Gmail password)
-- Ensure 2-Step Verification is enabled on your Google Account
-- Restart the development server after updating .env.local
+
+**Check these things:**
+- [ ] `RESEND_API_KEY` is set correctly in `.env.local`
+- [ ] API key is active in your Resend dashboard
+- [ ] Restart the development server after updating `.env.local`
+- [ ] Check browser console for detailed error messages
 
 ### Emails not received
-- Check spam/junk folders in Gmail
-- Verify RECIPIENT_EMAIL is set to porulontechnologies@gmail.com
-- Check browser console for actual error messages
 
-### localhost references
-- The form works on both localhost and production
-- Make sure the environment variables are set in production as well (through your hosting platform's environment variable settings)
+- [ ] Verify RECIPIENT_EMAIL in .env.local is correct
+- [ ] Check spam/junk folders
+- [ ] Ensure the from email matches Resend configuration
+- [ ] Check Resend dashboard for sent emails log
+
+### Using Custom Domain Email
+
+To send from a custom domain:
+1. Add domain to Resend dashboard
+2. Verify DNS records with Resend
+3. Update `RESEND_FROM_EMAIL` in `.env.local` to your custom domain email
+4. Example: `noreply@your-company.com`
+
+## Production Deployment
+
+When deploying to production:
+
+1. **Render/Vercel/Other hosting**: Add environment variables through their dashboard:
+   - `RESEND_API_KEY`: Your Resend API key
+   - `RESEND_FROM_EMAIL`: Your sending email
+   - `RECIPIENT_EMAIL`: Where to receive submissions
+
+2. **Important**: Never commit `.env.local` to version control. Use `.env.local.example` for reference.
+
+## Switching from Gmail to Resend
+
+If you were using Gmail/Nodemailer before, the migration is complete:
+- Frontend now uses Resend (matching backend)
+- No more Gmail app password or SMTP configuration needed
+- Better reliability and deliverability with Resend
 
 ## Security Notes
 

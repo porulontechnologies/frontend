@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Brain, Cog, Cloud, LineChart, FlaskConical, GraduationCap, CheckCircle2 } from "lucide-react"
+import { ArrowRight, Brain, Cog, Cloud, LineChart, FlaskConical, GraduationCap, CheckCircle2, Smartphone, Shield } from "lucide-react"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
@@ -10,13 +10,31 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Services | Porulon Technologies",
   description:
-    "Explore Porulon Technologies' full range of AI, Machine Learning, automation, cloud, R&D consultancy, and technology training services designed to transform your business.",
+    "Full-stack solutions: AI, Machine Learning, IoT automation, web and mobile apps, cybersecurity, cloud systems, process automation, R&D, and training.",
+  keywords: [
+    "AI solutions company",
+    "AI software development services",
+    "Machine Learning platforms",
+    "IoT automation services",
+    "IoT solutions provider",
+    "web application development",
+    "mobile app development company",
+    "full-stack development services",
+    "cybersecurity solutions company",
+    "cybersecurity services",
+    "cloud computing solutions",
+    "process automation services",
+    "business consulting",
+    "technology training courses",
+    "AI training programs",
+    "digital transformation services",
+  ],
   openGraph: {
     title: "Services | Porulon Technologies",
     description:
-      "Explore Porulon Technologies' full range of AI, Machine Learning, automation, cloud, R&D consultancy, and technology training services.",
+      "Comprehensive technology services including AI, IoT, web/mobile development, cybersecurity, automation, and cloud solutions.",
     url: "https://porulon.com/services",
     images: [{ url: "/images/service-ai-solutions.jpg", width: 1200, height: 630, alt: "Porulon Technologies Services" }],
   },
@@ -58,6 +76,60 @@ const services = [
     ],
     image: "/images/service-ml.jpg",
     imageAlt: "Machine learning data analytics dashboard",
+  },
+  {
+    id: "iot-automation",
+    icon: Cog,
+    title: "IoT Automation & Smart Solutions",
+    tagline: "Connected systems, intelligent decisions",
+    description:
+      "Transform your enterprise with Industrial IoT solutions featuring intelligent device automation, real-time monitoring, edge computing, and predictive maintenance. Deploy thousands of connected devices and automate complex workflows with confidence across smart factories, logistics, and connected infrastructure.",
+    features: [
+      "Edge computing and intelligent orchestration",
+      "Connected device network design and management",
+      "Predictive maintenance with ML models",
+      "Real-time analytics and smart dashboards",
+      "Autonomous workflow automation",
+      "Enterprise-grade device security and compliance",
+    ],
+    image: "/images/service-iot.jpg",
+    imageAlt: "IoT smart devices and automation network",
+  },
+  {
+    id: "full-stack-development",
+    icon: Smartphone,
+    title: "Full-Stack Web & Mobile Apps",
+    tagline: "Scalable applications across all platforms",
+    description:
+      "Build powerful web and mobile applications with cutting-edge technology. From responsive web apps using React and Vue to native iOS and Android apps and cross-platform solutions with React Native, we deliver scalable, secure, and high-performance applications tailored to your business needs.",
+    features: [
+      "Full-stack web development (React, Node.js, etc.)",
+      "Native iOS and Android app development",
+      "Cross-platform mobile solutions (React Native, Flutter)",
+      "Real-time applications with WebSocket infrastructure",
+      "E-commerce and SaaS platform development",
+      "Responsive design and advanced UX/UI implementation",
+    ],
+    image: "/images/service-web-mobile.jpg",
+    imageAlt: "Web and mobile app development services",
+  },
+  {
+    id: "cybersecurity",
+    icon: Shield,
+    title: "Cybersecurity Solutions",
+    tagline: "Protect your assets, ensure compliance",
+    description:
+      "Comprehensive cybersecurity services including penetration testing, vulnerability assessments, compliance management (GDPR, HIPAA, PCI-DSS), 24/7 threat detection, and incident response. Safeguard your enterprise data with end-to-end security strategies and proactive threat mitigation.",
+    features: [
+      "Vulnerability assessment and penetration testing",
+      "Security compliance and regulatory audit",
+      "Threat detection and 24/7 monitoring",
+      "Security architecture and design review",
+      "Incident response and recovery planning",
+      "Employee security awareness training",
+    ],
+    image: "/images/service-cybersecurity.jpg",
+    imageAlt: "Cybersecurity protection and threat detection",
   },
   {
     id: "automation",
@@ -133,15 +205,36 @@ const services = [
   },
 ]
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Technology Services",
+      description: "Comprehensive technology services including AI solutions, IoT automation, full-stack web & mobile app development, cybersecurity, cloud systems, process automation, consulting, and professional training.",
+      url: "https://porulon.com/services",
+      provider: { "@type": "Organization", name: "Porulon Technologies", url: "https://porulon.com" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://porulon.com" },
+        { "@type": "ListItem", position: 2, name: "Services", item: "https://porulon.com/services" },
+      ],
+    },
+  ],
+}
+
 export default function ServicesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <main>
         <PageHeader
           label="Our Services"
-          title="End-to-end AI and automation solutions"
-          description="From initial strategy through deployment and ongoing optimization, we deliver the full spectrum of AI, Machine Learning, and automation services your business needs to compete and thrive."
+          title="AI, IoT, Web, Mobile Apps & Cybersecurity Solutions"
+          description="Comprehensive technology services spanning AI and machine learning, IoT automation, full-stack web and mobile app development, cybersecurity, automation, cloud systems, consulting, and professional training."
         />
 
         <section className="pb-24 lg:pb-32">

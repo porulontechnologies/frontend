@@ -10,14 +10,34 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 
 export const metadata: Metadata = {
-  title: "Academy",
+  title: "Technology Training & Courses | AI, Cybersecurity, IoT, Full-Stack Development",
   description:
-    "Porulon Academy offers hands-on AI, Machine Learning, and emerging technology training programs for students, professionals, and corporate teams. Enroll today.",
+    "Porulon Academy offers hands-on training courses in AI, Machine Learning, cybersecurity, IoT automation, and full-stack web & mobile development. Professional certification programs for students, developers, and corporate teams. Enroll today.",
+  keywords: [
+    "AI training courses",
+    "machine learning training",
+    "AI certification program",
+    "cybersecurity training courses",
+    "IoT training program",
+    "full-stack development bootcamp",
+    "web development training",
+    "mobile app development course",
+    "technology training programs",
+    "corporate AI training",
+    "enterprise AI workshops",
+    "Python training course",
+    "data science bootcamp",
+    "deep learning course",
+    "AI bootcamp India",
+    "ML engineering course",
+    "tech skills training Coimbatore",
+    "professional development courses",
+  ],
   openGraph: {
-    title: "Porulon Academy | AI & ML Training Programs",
-    description: "Hands-on AI, ML, and emerging technology training programs for students, professionals, and corporate teams.",
+    title: "Porulon Academy | AI, Cybersecurity, IoT & Full-Stack Training Courses",
+    description: "Hands-on training courses in AI, machine learning, cybersecurity, IoT, and full-stack web & mobile development. Professional certification programs for students, developers, and corporate teams.",
     url: "https://porulon.com/academy",
-    images: [{ url: "/images/training-academy.jpg", width: 1200, height: 630, alt: "Porulon Academy" }],
+    images: [{ url: "/images/training-academy.jpg", width: 1200, height: 630, alt: "Porulon Academy - Technology Training Courses" }],
   },
 }
 
@@ -99,9 +119,59 @@ const outcomes = [
   { icon: Clock, value: "50+", label: "Cohorts Completed" },
 ]
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      name: "Porulon Academy",
+      url: "https://porulon.com/academy",
+      description: "Professional technology training academy offering hands-on courses in AI, Machine Learning, cybersecurity, IoT automation, and full-stack web & mobile development.",
+      parentOrganization: { "@type": "Organization", name: "Porulon Technologies", url: "https://porulon.com" },
+      hasCourse: [
+        {
+          "@type": "Course",
+          name: "AI & Machine Learning Fundamentals",
+          description: "Comprehensive bootcamp covering Python for Data Science, supervised and unsupervised learning, deep learning, NLP, and model deployment. Ideal for aspiring data scientists and ML engineers.",
+          timeRequired: "P12W",
+          provider: { "@type": "Organization", name: "Porulon Academy" },
+          educationalLevel: "Beginner to Intermediate",
+          courseMode: ["onsite", "online"],
+        },
+        {
+          "@type": "Course",
+          name: "Full-Stack AI Development",
+          description: "Build production-grade AI applications from end to end. Covers AI-powered APIs, model serving, real-time inference, frontend integration with React/Next.js, and CI/CD pipelines for ML models.",
+          timeRequired: "P16W",
+          provider: { "@type": "Organization", name: "Porulon Academy" },
+          educationalLevel: "Intermediate to Advanced",
+          courseMode: ["onsite", "online"],
+        },
+        {
+          "@type": "Course",
+          name: "Enterprise AI Workshops",
+          description: "Tailored workshops for corporate teams covering AI strategy, hands-on ML, AI ethics, cloud AI services, and automation integration. Customized to your industry and tech stack.",
+          timeRequired: "P5D",
+          provider: { "@type": "Organization", name: "Porulon Academy" },
+          educationalLevel: "All Levels",
+          courseMode: ["onsite", "online"],
+        },
+      ],
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: "https://porulon.com" },
+        { "@type": "ListItem", position: 2, name: "Academy", item: "https://porulon.com/academy" },
+      ],
+    },
+  ],
+}
+
 export default function AcademyPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Navigation />
       <main>
         <PageHeader

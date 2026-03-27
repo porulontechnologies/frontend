@@ -1,14 +1,5 @@
-import nodemailer from 'nodemailer'
+import { Resend } from 'resend'
 import { NextRequest, NextResponse } from 'next/server'
-
-// Email transporter configuration
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.SMTP_EMAIL,
-    pass: process.env.SMTP_PASSWORD,
-  },
-})
 
 interface ContactFormData {
   firstName: string
@@ -20,6 +11,7 @@ interface ContactFormData {
 
 export async function POST(request: NextRequest) {
   try {
+    const resend = new Resend(process.env.RESEND_API_KEY)
     const body: ContactFormData = await request.json()
 
     // Validate required fields
@@ -39,11 +31,12 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    const recipientEmail = process.env.RECIPIENT_EMAIL || 'porulontechnologies@gmail.com'
+    const recipientEmail = process.env.RECIPIENT_EMAIL || 'info@porulontech.com'
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev'
 
     // Email to the company
-    const companyEmailOptions = {
-      from: process.env.SMTP_EMAIL,
+    const companyEmailResponse = await resend.emails.send({
+      from: fromEmail,
       to: recipientEmail,
       subject: `New Contact Form Submission from ${body.firstName} ${body.lastName}`,
       html: `
@@ -67,11 +60,19 @@ export async function POST(request: NextRequest) {
           </p>
         </div>
       `,
+    })
+
+    if (companyEmailResponse.error) {
+      console.error('Error sending company email:', companyEmailResponse.error)
+      return NextResponse.json(
+        { error: 'Failed to send email. Please try again later.' },
+        { status: 500 }
+      )
     }
 
     // Confirmation email to the user
-    const userEmailOptions = {
-      from: process.env.SMTP_EMAIL,
+    const userEmailResponse = await resend.emails.send({
+      from: fromEmail,
       to: body.email,
       subject: 'We received your message - Porulon Technologies',
       html: `
@@ -95,7 +96,7 @@ export async function POST(request: NextRequest) {
           </div>
 
           <p style="color: #666; line-height: 1.6;">
-            If you have any urgent matters, you can also reach us at +91 800 123 4567.
+            If you have any urgent matters, you can also reach us at +91 904 709 9277.
           </p>
 
           <p style="color: #666; line-height: 1.6;">
@@ -109,20 +110,25 @@ export async function POST(request: NextRequest) {
           </p>
         </div>
       `,
+    })
+
+    if (userEmailResponse.error) {
+      console.error('Error sending user confirmation email:', userEmailResponse.error)
+      // Still return success since the company email was sent
+      return NextResponse.json(
+        { message: 'Email sent to company successfully' },
+        { status: 200 }
+      )
     }
 
-    // Send both emails
-    await transporter.sendMail(companyEmailOptions)
-    await transporter.sendMail(userEmailOptions)
-
     return NextResponse.json(
-      { message: 'Email sent successfully' },
+      { message: 'Emails sent successfully' },
       { status: 200 }
     )
   } catch (error) {
     console.error('Error sending email:', error)
     return NextResponse.json(
-      { error: 'Failed to send email' },
+      { error: 'Failed to send email. Please try again later.' },
       { status: 500 }
     )
   }
