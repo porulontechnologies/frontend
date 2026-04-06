@@ -7,12 +7,67 @@ interface ContactFormData {
   email: string
   company?: string
   message: string
+  _honey?: string
+  _timestamp?: number
+}
+
+// Rate limiting: track submissions per IP
+const rateLimitMap = new Map<string, number[]>()
+const RATE_LIMIT_WINDOW = 15 * 60 * 1000 // 15 minutes
+const RATE_LIMIT_MAX = 3 // max 3 submissions per window
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now()
+  const timestamps = rateLimitMap.get(ip) || []
+  const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW)
+  rateLimitMap.set(ip, recent)
+  if (recent.length >= RATE_LIMIT_MAX) return true
+  recent.push(now)
+  rateLimitMap.set(ip, recent)
+  return false
 }
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+    if (isRateLimited(ip)) {
+      return NextResponse.json(
+        { error: 'Too many submissions. Please try again later.' },
+        { status: 429 }
+      )
+    }
+
+    if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 'your_actual_resend_api_key_here' || process.env.RESEND_API_KEY === 'your_resend_api_key_here') {
+      console.error('RESEND_API_KEY is not configured')
+      return NextResponse.json(
+        { error: 'Email service is not configured. Please contact us directly at info@porulontech.com' },
+        { status: 500 }
+      )
+    }
+
     const resend = new Resend(process.env.RESEND_API_KEY)
     const body: ContactFormData = await request.json()
+
+    // Honeypot check — bots fill hidden fields, humans don't
+    if (body._honey) {
+      // Silently accept to not tip off the bot, but don't send any email
+      return NextResponse.json(
+        { message: 'Emails sent successfully' },
+        { status: 200 }
+      )
+    }
+
+    // Time-based check — reject submissions faster than 3 seconds
+    if (body._timestamp) {
+      const elapsed = Date.now() - body._timestamp
+      if (elapsed < 3000) {
+        return NextResponse.json(
+          { message: 'Emails sent successfully' },
+          { status: 200 }
+        )
+      }
+    }
 
     // Validate required fields
     if (!body.firstName || !body.lastName || !body.email || !body.message) {
@@ -32,7 +87,7 @@ export async function POST(request: NextRequest) {
     }
 
     const recipientEmail = process.env.RECIPIENT_EMAIL || 'info@porulontech.com'
-    const fromEmail = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev'
+    const fromEmail = process.env.RESEND_FROM_EMAIL || 'Porulon Technologies <info@porulontech.com>'
 
     // Email to the company
     const companyEmailResponse = await resend.emails.send({
@@ -63,9 +118,9 @@ export async function POST(request: NextRequest) {
     })
 
     if (companyEmailResponse.error) {
-      console.error('Error sending company email:', companyEmailResponse.error)
+      console.error('Error sending company email:', JSON.stringify(companyEmailResponse.error))
       return NextResponse.json(
-        { error: 'Failed to send email. Please try again later.' },
+        { error: `Failed to send email: ${companyEmailResponse.error.message}` },
         { status: 500 }
       )
     }

@@ -55,6 +55,7 @@ interface ContactFormData {
 export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  const [formLoadTime] = useState(() => Date.now())
   const { toast } = useToast()
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -63,15 +64,17 @@ export default function ContactPage() {
 
     try {
       const formData = new FormData(e.currentTarget)
-      const data: ContactFormData = {
+      const data = {
         firstName: formData.get("firstName") as string,
         lastName: formData.get("lastName") as string,
         email: formData.get("email") as string,
         company: formData.get("company") as string || undefined,
         message: formData.get("message") as string,
+        _honey: formData.get("_honey") as string,
+        _timestamp: formLoadTime,
       }
 
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/contact`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -183,6 +186,11 @@ export default function ContactPage() {
                     ) : (
                       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                         <h2 className="text-xl font-semibold text-foreground mb-2">Send Us a Message</h2>
+                        {/* Honeypot — invisible to humans, bots auto-fill it */}
+                        <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: '-9999px', opacity: 0, height: 0, overflow: 'hidden' }}>
+                          <label htmlFor="_honey">Do not fill this</label>
+                          <input type="text" id="_honey" name="_honey" tabIndex={-1} autoComplete="off" />
+                        </div>
                         <div className="grid gap-5 sm:grid-cols-2">
                           <div className="flex flex-col gap-2">
                             <Label htmlFor="firstName" className="text-sm text-foreground">
